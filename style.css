@@ -1,0 +1,317 @@
+/* Reset básico e variáveis de cores */
+:root {
+    --cor-fundo: #f4f6f9;
+    --cor-card: #ffffff;
+    --cor-texto: #1e293b;
+    --cor-texto-suave: #64748b;
+    --cor-borda: #cbd5e1;
+    --cor-primaria: #2563eb;
+    --cor-primaria-hover: #1d4ed8;
+    --cor-secundaria: #e2e8f0;
+    --cor-secundaria-hover: #cbd5e1;
+    --cor-perigo: #dc2626;
+    --cor-perigo-hover: #b91c1c;
+    --cor-sucesso-bg: #dcfce7;
+    --cor-sucesso-txt: #166534;
+    --cor-erro-bg: #fee2e2;
+    --cor-erro-txt: #991b1b;
+    --cor-aviso-bg: #fef3c7;
+    --cor-aviso-txt: #92400e;
+    --raio: 10px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Cabeçalho e Menu */
+.topo {
+    background-color: var(--cor-card);
+    border-bottom: 1px solid var(--cor-borda);
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.topo-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+.menu {
+    display: flex;
+    gap: 8px;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--cor-texto-suave);
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-link:hover {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+.menu-link.ativo {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+}
+
+/* Card principal */
+.card-principal {
+    background-color: var(--cor-card);
+    border-radius: var(--raio);
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    margin-bottom: 32px;
+}
+
+.card-principal h2 {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+}
+
+.subtitulo {
+    color: var(--cor-texto-suave);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+/* Formulário */
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.campo label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.campo input,
+.campo select {
+    padding: 10px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--cor-texto);
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.campo input[readonly] {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-suave);
+    cursor: not-allowed;
+}
+
+.linha-dupla {
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    gap: 16px;
+}
+
+/* Barra de busca */
+.barra-busca {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.barra-busca .campo {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* Botões */
+.acoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primario {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+}
+
+.btn-primario:hover {
+    background-color: var(--cor-primaria-hover);
+}
+
+.btn-secundario {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto);
+}
+
+.btn-secundario:hover {
+    background-color: var(--cor-secundaria-hover);
+}
+
+.btn-perigo {
+    background-color: var(--cor-perigo);
+    color: #ffffff;
+}
+
+.btn-perigo:hover {
+    background-color: var(--cor-perigo-hover);
+}
+
+/* Mensagens */
+.mensagem {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.mensagem.sucesso {
+    background-color: var(--cor-sucesso-bg);
+    color: var(--cor-sucesso-txt);
+}
+
+.mensagem.erro {
+    background-color: var(--cor-erro-bg);
+    color: var(--cor-erro-txt);
+}
+
+.mensagem.aviso {
+    background-color: var(--cor-aviso-bg);
+    color: var(--cor-aviso-txt);
+}
+
+.btn-inline {
+    background-color: var(--cor-texto);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Cards de resultado da consulta */
+.grade-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.card-dado {
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-largo {
+    grid-column: span 2;
+}
+
+.rotulo-card {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cor-texto-suave);
+    font-weight: 600;
+}
+
+.valor-card {
+    font-size: 1.05rem;
+    word-break: break-word;
+}
+
+.oculto {
+    display: none;
+}
+
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+    .linha-dupla {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .barra-busca {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .grade-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card-largo {
+        grid-column: span 1;
+    }
+
+    .acoes .btn {
+        flex: 1;
+    }
+}

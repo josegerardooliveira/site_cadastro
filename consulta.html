@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Clientes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <h1 class="logo">Sistema de Clientes</h1>
+            <nav class="menu">
+                <a href="index.html" class="menu-link">Cadastro</a>
+                <a href="consulta.html" class="menu-link ativo">Consulta</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card-principal">
+            <h2>Consulta de Cliente</h2>
+            <p class="subtitulo">Digite o CPF para acompanhar os dados em tempo real.</p>
+
+            <div class="barra-busca">
+                <div class="campo">
+                    <label for="busca-cpf">CPF</label>
+                    <input
+                        type="text"
+                        id="busca-cpf"
+                        placeholder="000.000.000-00"
+                        maxlength="14"
+                        inputmode="numeric"
+                    >
+                </div>
+                <button type="button" class="btn btn-primario" id="btn-buscar">Buscar</button>
+            </div>
+
+            <div id="mensagem-consulta" class="mensagem oculto" role="alert"></div>
+
+            <div id="resultado-consulta" class="oculto">
+                <div class="grade-cards">
+                    <article class="card-dado">
+                        <span class="rotulo-card">CPF</span>
+                        <strong id="res-cpf" class="valor-card"></strong>
+                    </article>
+
+                    <article class="card-dado">
+                        <span class="rotulo-card">Nome</span>
+                        <strong id="res-nome" class="valor-card"></strong>
+                    </article>
+
+                    <article class="card-dado card-largo">
+                        <span class="rotulo-card">Endereço</span>
+                        <strong id="res-endereco" class="valor-card"></strong>
+                    </article>
+
+                    <article class="card-dado">
+                        <span class="rotulo-card">Cidade</span>
+                        <strong id="res-cidade" class="valor-card"></strong>
+                    </article>
+
+                    <article class="card-dado">
+                        <span class="rotulo-card">UF</span>
+                        <strong id="res-uf" class="valor-card"></strong>
+                    </article>
+                </div>
+
+                <div class="acoes">
+                    <button type="button" class="btn btn-primario" id="btn-editar">Editar</button>
+                    <button type="button" class="btn btn-perigo" id="btn-excluir">Excluir</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
